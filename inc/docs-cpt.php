@@ -12,6 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Register 'pnfpb_docs' custom post type.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_register_docs_cpt() {
 
@@ -56,6 +59,9 @@ add_action( 'init', 'pnfpb_wiki_register_docs_cpt', 0 );
 
 /**
  * Register 'pnfpb_docs_cat' taxonomy.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_register_docs_taxonomy() {
 
@@ -87,6 +93,9 @@ add_action( 'init', 'pnfpb_wiki_register_docs_taxonomy', 0 );
 
 /**
  * Add a custom "Doc Order" meta box for ordering docs within a section.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_add_order_metabox() {
 	add_meta_box(
@@ -100,6 +109,14 @@ function pnfpb_wiki_add_order_metabox() {
 }
 add_action( 'add_meta_boxes', 'pnfpb_wiki_add_order_metabox' );
 
+/**
+ * Render the Doc Order meta box.
+ *
+ * @since 1.0.0
+ *
+ * @param WP_Post $post Current post object.
+ * @return void
+ */
 function pnfpb_wiki_render_order_metabox( $post ) {
 	wp_nonce_field( 'pnfpb_wiki_doc_order_nonce', 'pnfpb_wiki_doc_order_nonce_field' );
 	$order = get_post_meta( $post->ID, '_pnfpb_doc_order', true );
@@ -107,6 +124,14 @@ function pnfpb_wiki_render_order_metabox( $post ) {
 	echo '<input type="number" id="pnfpb_doc_order" name="pnfpb_doc_order" value="' . esc_attr( $order !== '' ? $order : 10 ) . '" min="0" style="width:100%;margin-top:5px;" />';
 }
 
+/**
+ * Save the Doc Order meta box value.
+ *
+ * @since 1.0.0
+ *
+ * @param int $post_id The ID of the post being saved.
+ * @return void
+ */
 function pnfpb_wiki_save_order_metabox( $post_id ) {
 	if ( ! isset( $_POST['pnfpb_wiki_doc_order_nonce_field'] ) ) {
 		return;
@@ -128,6 +153,9 @@ add_action( 'save_post_pnfpb_docs', 'pnfpb_wiki_save_order_metabox' );
 
 /**
  * Flush rewrite rules on theme activation so docs URLs work immediately.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_flush_rewrite_rules() {
 	pnfpb_wiki_register_docs_cpt();

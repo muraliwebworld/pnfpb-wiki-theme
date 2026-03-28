@@ -69,8 +69,8 @@ function pnfpb_wiki_create_demo_content() {
     <h1 class="wiki-hero-title">Push Notification for Post&nbsp;&amp;&nbsp;BuddyPress</h1>
     <p class="wiki-hero-subtitle">Official documentation for the PNFPB WordPress plugin — Firebase, WebPush, OneSignal, PWA, BuddyPress, mobile apps and more.</p>
     <div class="wiki-hero-search">
-      <form role="search" method="get" action="" id="wiki-hero-search-form">
-        <input type="search" placeholder="Search documentation…" id="wiki-hero-search-input" autocomplete="off" />
+      <form role="search" method="get" action="/" id="wiki-hero-search-form">
+        <input type="search" name="s" placeholder="Search documentation…" id="wiki-hero-search-input" autocomplete="off" />
         <button type="submit" aria-label="Search">&#128269;</button>
         <div id="wiki-search-results-dropdown" class="wiki-live-results" aria-live="polite"></div>
       </form>

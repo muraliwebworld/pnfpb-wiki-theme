@@ -5,6 +5,7 @@
  * Bootstraps all theme includes.
  *
  * @package pnfpb-wiki
+ * @since   1.0.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

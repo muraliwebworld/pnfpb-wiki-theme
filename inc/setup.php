@@ -123,6 +123,9 @@ add_action( 'init', 'pnfpb_wiki_migrate_v2_flat_urls', 25 );
 
 /**
  * Theme setup: support, menus, post thumbnails, title tag, etc.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_setup() {
 	// Load theme translations.
@@ -177,6 +180,9 @@ add_action( 'after_setup_theme', 'pnfpb_wiki_setup' );
 
 /**
  * Register sidebar widget areas.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_widgets_init() {
 	register_sidebar( [
@@ -211,6 +217,9 @@ add_action( 'widgets_init', 'pnfpb_wiki_widgets_init' );
 
 /**
  * Enqueue theme scripts and styles.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_scripts() {
 	$version = wp_get_theme()->get( 'Version' );
@@ -256,6 +265,9 @@ add_action( 'wp_enqueue_scripts', 'pnfpb_wiki_scripts' );
 
 /**
  * AJAX handler: live search across pages and docs CPT.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_ajax_search() {
 	check_ajax_referer( 'pnfpb_wiki_search', 'nonce' );
@@ -296,7 +308,13 @@ add_action( 'wp_ajax_pnfpb_wiki_search', 'pnfpb_wiki_ajax_search' );
 add_action( 'wp_ajax_nopriv_pnfpb_wiki_search', 'pnfpb_wiki_ajax_search' );
 
 /**
- * Breadcrumb helper.
+ * Render breadcrumb navigation.
+ *
+ * All dynamic values are escaped inline with esc_html() / esc_url().
+ * The full HTML string is passed through wp_kses_post() before output.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_breadcrumbs() {
 	if ( is_front_page() ) {
@@ -332,11 +350,14 @@ function pnfpb_wiki_breadcrumbs() {
 	}
 
 	$out .= '</nav>';
-	echo $out; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo wp_kses_post( $out );
 }
 
 /**
  * Related docs: next/prev navigation within the same category.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_doc_navigation() {
 	$prev = get_previous_post( true, '', 'pnfpb_docs_cat' );
@@ -346,18 +367,22 @@ function pnfpb_wiki_doc_navigation() {
 		return;
 	}
 
-	echo '<nav class="wiki-doc-nav" aria-label="' . esc_attr__( 'Document navigation', 'pnfpb-wiki' ) . '">';
+	$out = '<nav class="wiki-doc-nav" aria-label="' . esc_attr__( 'Document navigation', 'pnfpb-wiki' ) . '">';
 	if ( $prev ) {
-		echo '<a class="wiki-doc-nav-prev" href="' . esc_url( get_permalink( $prev ) ) . '">← ' . esc_html( get_the_title( $prev ) ) . '</a>';
+		$out .= '<a class="wiki-doc-nav-prev" href="' . esc_url( get_permalink( $prev ) ) . '">&larr; ' . esc_html( get_the_title( $prev ) ) . '</a>';
 	}
 	if ( $next ) {
-		echo '<a class="wiki-doc-nav-next" href="' . esc_url( get_permalink( $next ) ) . '">' . esc_html( get_the_title( $next ) ) . ' →</a>';
+		$out .= '<a class="wiki-doc-nav-next" href="' . esc_url( get_permalink( $next ) ) . '">' . esc_html( get_the_title( $next ) ) . ' &rarr;</a>';
 	}
-	echo '</nav>';
+	$out .= '</nav>';
+	echo wp_kses_post( $out );
 }
 
 /**
- * Modify content width.
+ * Set the content width in pixels based on the theme layout.
+ *
+ * @since 1.0.0
+ * @return void
  */
 function pnfpb_wiki_content_width() {
 	$GLOBALS['content_width'] = apply_filters( 'pnfpb_wiki_content_width', 780 );

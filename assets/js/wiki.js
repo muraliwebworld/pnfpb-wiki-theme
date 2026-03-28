@@ -34,35 +34,50 @@
   function initMobileMenu() {
     var toggle = qs('#wiki-menu-toggle');
     var sidebar = qs('#wiki-sidebar');
-    if (!toggle || !sidebar) return;
+    var primaryNav = qs('.wiki-primary-nav');
+    if (!toggle) return;
 
-    // Create overlay element
-    var overlay = document.createElement('div');
-    overlay.className = 'wiki-sidebar-overlay';
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(overlay);
+    // Create overlay element (only if sidebar exists)
+    var overlay = null;
+    if (sidebar) {
+      overlay = document.createElement('div');
+      overlay.className = 'wiki-sidebar-overlay';
+      overlay.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(overlay);
+    }
 
     function openMenu() {
-      sidebar.classList.add('is-open');
-      overlay.classList.add('is-visible');
+      if (sidebar) {
+        sidebar.classList.add('is-open');
+        if (overlay) overlay.classList.add('is-visible');
+      }
+      if (primaryNav) primaryNav.classList.add('is-open');
       toggle.setAttribute('aria-expanded', 'true');
       document.body.style.overflow = 'hidden';
     }
     function closeMenu() {
-      sidebar.classList.remove('is-open');
-      overlay.classList.remove('is-visible');
+      if (sidebar) {
+        sidebar.classList.remove('is-open');
+        if (overlay) overlay.classList.remove('is-visible');
+      }
+      if (primaryNav) primaryNav.classList.remove('is-open');
       toggle.setAttribute('aria-expanded', 'false');
       document.body.style.overflow = '';
     }
 
+    function isOpen() {
+      return (sidebar && sidebar.classList.contains('is-open')) ||
+             (primaryNav && primaryNav.classList.contains('is-open'));
+    }
+
     toggle.addEventListener('click', function () {
-      sidebar.classList.contains('is-open') ? closeMenu() : openMenu();
+      isOpen() ? closeMenu() : openMenu();
     });
-    overlay.addEventListener('click', closeMenu);
+    if (overlay) overlay.addEventListener('click', closeMenu);
 
     // Close on Escape
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && sidebar.classList.contains('is-open')) closeMenu();
+      if (e.key === 'Escape' && isOpen()) closeMenu();
     });
   }
 
